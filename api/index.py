@@ -25,11 +25,11 @@ store = Store(DB)
 if not store.business():
     seed.seed(store)
 
-app = App(store, ROOT, 443)
-app.data_dir = os.path.dirname(DB)  # the project folder is read-only on Vercel
-app.qr_bin = os.path.join(app.data_dir, "bin", "qrgen")
-app.qr_ready = False
-_Base = make_handler(app)
+kapp = App(store, ROOT, 443)
+kapp.data_dir = os.path.dirname(DB)  # the project folder is read-only on Vercel
+kapp.qr_bin = os.path.join(kapp.data_dir, "bin", "qrgen")
+kapp.qr_ready = False
+_Base = make_handler(kapp)
 _last_check = [time.time()]
 
 
