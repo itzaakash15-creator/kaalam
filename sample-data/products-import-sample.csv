@@ -1,0 +1,3 @@
+sku,name,category,unit,quantity,reorder_level,unit_cost,gst_rate,rack,branch
+BRG-6205,Ball Bearing 6205-2Z,Bearings,pcs,80,40,165,18,B2,Ganapathy Warehouse
+SEAL-25,Mechanical Seal 25 mm,Seals,pcs,30,12,240,18,S1,Ganapathy Warehouse

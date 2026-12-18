@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaalam · Pitch and demo sheet</title>
+<style>
+  :root { --ink:#15181D; --ink2:#464D58; --ink3:#6A717D; --line:#E2E5E9; --bg:#F4F5F7; --brand:#D9480F; --ok:#17703F; --okbg:#E7F4EC; --warnbg:#FFF2DB; --warn:#8F4E00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); font-size:15px; line-height:1.5; }
+  main { max-width:820px; margin:0 auto; padding:28px 18px 48px; }
+  header { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+  .mark { width:22px; height:22px; border:2px solid var(--ink); border-radius:5px; position:relative; }
+  .mark::before { content:""; position:absolute; left:8px; top:3px; width:2px; height:8px; background:var(--brand); }
+  .mark::after { content:""; position:absolute; left:8px; top:9px; width:6px; height:2px; background:var(--ink); }
+  h1 { font-size:22px; margin:0; letter-spacing:-.01em; }
+  h2 { font-size:15px; margin:0 0 10px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink2); }
+  .sub { color:var(--ink3); margin:0 0 18px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px 18px; margin-top:14px; break-inside:avoid; }
+  .lead { font-size:17px; font-weight:600; margin:0; }
+  blockquote { margin:0; padding:0 0 0 12px; border-left:3px solid var(--brand); color:var(--ink); }
+  ol, ul { margin:0; padding-left:20px; }
+  li { margin:6px 0; }
+  .step { display:grid; grid-template-columns:28px 1fr; gap:10px; padding:10px 0; border-top:1px solid var(--line); }
+  .step:first-of-type { border-top:0; padding-top:0; }
+  .n { width:24px; height:24px; border-radius:50%; background:var(--ink); color:#fff; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .do { font-weight:600; }
+  .say { color:var(--ink2); margin-top:2px; }
+  .say::before { content:"Say: "; font-weight:600; color:var(--ink3); }
+  dl { margin:0; }
+  dt { font-weight:600; margin-top:10px; }
+  dt:first-child { margin-top:0; }
+  dd { margin:2px 0 0; color:var(--ink2); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink3); }
+  code { background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:1px 5px; font-size:13px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.05em; color:var(--warn); background:var(--warnbg); border-radius:4px; padding:2px 7px; }
+  .check li { list-style:none; margin-left:-20px; }
+  .check li::before { content:"☐  "; color:var(--ink3); }
+  @media print { body { background:#fff; font-size:13px; } main { padding:0; } section { border-color:#ccc; } }
+</style>
+</head>
+<body>
+<main>
+  <header><span class="mark" aria-hidden="true"></span><h1>Kaalam · Pitch and demo sheet</h1></header>
+  <p class="sub">IT HAPPENS @ RAALE #18 · Real-Time Industry Operations · <span class="tag">ALL DEMO DATA IS SAMPLE DATA</span></p>
+
+  <section>
+    <h2>One line</h2>
+    <p class="lead">Kaalam is one live control room for a small industrial business (stock, customers, staff and orders) with a time slider: replay any minute of the past, see it live, and see trouble coming before it happens.</p>
+  </section>
+
+  <section>
+    <h2>30-second pitch</h2>
+    <blockquote>Small businesses run on registers, Excel sheets and WhatsApp. By the time someone notices stock is short or a delivery is late, the customer order is already missed. Kaalam puts inventory, customers, attendance and supply chain in one place, and every screen updates within a second. It adds one thing others don't: a time slider. Slide back to see exactly what happened. Slide forward to see which order will be short, before it happens, and fix it now.</blockquote>
+  </section>
+
+  <section>
+    <h2>Before the demo (5 minutes before)</h2>
+    <ul class="check">
+      <li>Laptop: <code>python3 server.py --reset</code> (fresh sample data ending now).</li>
+      <li>Laptop and phone on the same hotspot. Phone link: printed in the terminal, also in Settings &gt; Open on a phone.</li>
+      <li>Laptop signed in as <strong>Priya</strong> (manager). Phone signed in as <strong>Karthik</strong> (staff).</li>
+      <li>QR label for <strong>Ball Bearing 6203-2Z</strong> ready: Inventory &gt; item &gt; QR label (print it or show it on a second screen).</li>
+      <li>Backup: a second browser window as the "phone", and the recorded demo video.</li>
+      <li>Do not press Send in WhatsApp. Supplier numbers are sample numbers.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Live demo, 5 steps</h2>
+    <div class="step"><span class="n">1</span><div><div class="do">Laptop: Overview, "Now (live)". Press "Got it" on the welcome box beforehand.</div><div class="say">This is Velan Pump Spares, sample data. These are the things that need attention right now. One bearing delivery is late, and a dealer order for 6203 bearings is due later today.</div></div></div>
+    <div class="step"><span class="n">2</span><div><div class="do">Phone: scan the label, Stock out 20, Save. Look at the laptop.</div><div class="say">A staff member takes 20 bearings. Two taps. No refresh: the laptop already shows the low-stock alert, and Coming up says the dealer order may be short.</div></div></div>
+    <div class="step"><span class="n">3</span><div><div class="do">Press "In 3 h", then "3 h ago", then "Now".</div><div class="say">Forward: the shortfall shows up at the order's due time, with a likely range. Back: the same screen as it was three hours ago, rebuilt from every recorded change. Nothing is overwritten.</div></div></div>
+    <div class="step"><span class="n">4</span><div><div class="do">Supply Chain &gt; late PO &gt; Supplier link. On the phone set delivery to 1 hour from now, add a note, Send.</div><div class="say">The supplier updates from their phone, no login. The late alert closes itself and the risk disappears, because the estimate now counts the incoming 200 pieces.</div></div></div>
+    <div class="step"><span class="n">5</span><div><div class="do">Reports. Then sign in as staff for 5 seconds.</div><div class="say">No one prepared this report: it is built from live records, with supplier on-time rate, stock accuracy and yesterday's estimate against what really happened. Export to Excel or PDF. Staff can't see costs; the server enforces it.</div></div></div>
+  </section>
+
+  <section>
+    <h2>Judge questions</h2>
+    <dl>
+      <dt>Isn't this just a dashboard?</dt>
+      <dd>Every change is stored as a record, so it can replay any minute and estimate ahead. Alerts are raised once and close themselves when the problem is fixed.</dd>
+      <dt>How does the forecast work? Is it AI?</dt>
+      <dd>No black box. Average of the last 14 days for that weekday and hour, today's pace, booked orders, expected deliveries and an event calendar. Shown as a range. Reports compare yesterday's estimate with what actually happened.</dd>
+      <dt>What if staff don't record?</dt>
+      <dd>QR in two taps. Dispatching a sales order takes stock out automatically. A "no movement" alert. Before closing a shift, staff count 3 items the system picks; we show stock accuracy %.</dd>
+      <dt>Tally and GST?</dt>
+      <dd>Today: CSV import from Tally or Excel, GST rate per item, REST API and webhook. A live Tally add-on is not built yet. Say this honestly.</dd>
+      <dt>Is this real data?</dt>
+      <dd>No. Sample data, labelled on every screen. Simulated activity is off by default and labelled when on.</dd>
+      <dt>How is it real time?</dt>
+      <dd>Server-Sent Events push every change to every open screen. There is also a visible Refresh button and a 15-second fallback.</dd>
+      <dt>Roles and privacy?</dt>
+      <dd>Admin, manager, staff. Checked on the server for every action, not just hidden buttons. Tested: staff get "access denied" and never receive costs.</dd>
+      <dt>Will it scale?</dt>
+      <dd>One SQLite file suits one business with a few branches. A bigger rollout moves to PostgreSQL; the API stays the same.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Marks: what to point at</h2>
+    <table>
+      <tr><th>Area</th><th>Marks</th><th>Show</th></tr>
+      <tr><td>Core workflow</td><td>20</td><td>Phone stock-out → alert → supplier fix → risk clears</td></tr>
+      <tr><td>Real-time + alerts</td><td>15</td><td>Laptop updates in about 1 s; alerts once, close themselves</td></tr>
+      <tr><td>Dashboard + reports</td><td>15</td><td>Overview cards, time slider, Reports with filters and export</td></tr>
+      <tr><td>Problem understanding</td><td>10</td><td>Problems are found late; Kaalam shows them early</td></tr>
+      <tr><td>Modules</td><td>10</td><td>Inventory, Customers, Employees, Supply Chain all working</td></tr>
+      <tr><td>UI/UX</td><td>10</td><td>Plain words, big buttons, phone screen, text + colour labels</td></tr>
+      <tr><td>Backend + DB</td><td>10</td><td>SQLite, REST API, webhook, CSV import</td></tr>
+      <tr><td>Testing, privacy, roles</td><td>5</td><td>TESTS.md: 14 of 14 passed; role checks on the server</td></tr>
+      <tr><td>Demo</td><td>5</td><td>This sheet</td></tr>
+    </table>
+    <p style="margin:10px 0 0;color:var(--ink2)">Bonus covered: QR scanning, predictive stock alerts, follow-up reminders, supplier performance, two branches, CSV/PDF export.</p>
+  </section>
+
+  <section>
+    <h2>Say honestly if asked</h2>
+    <ul>
+      <li>No live Tally sync yet; CSV import or API.</li>
+      <li>WhatsApp message is prepared, not auto-sent.</li>
+      <li>The estimate needs about 2 weeks of history per item and is a range, not a promise.</li>
+      <li>PIN sign-in is for the prototype; production needs HTTPS and stronger passwords.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Demo accounts (sample)</h2>
+    <table>
+      <tr><th>Who</th><th>Username</th><th>PIN</th></tr>
+      <tr><td>Priya, manager (laptop)</td><td><code>manager</code></td><td><code>2222</code></td></tr>
+      <tr><td>Karthik, store staff (phone)</td><td><code>staff</code></td><td><code>3333</code></td></tr>
+      <tr><td>Anand, owner / admin</td><td><code>admin</code></td><td><code>1111</code></td></tr>
+      <tr><td>Vijay, counter staff, branch 2</td><td><code>counter</code></td><td><code>4444</code></td></tr>
+    </table>
+  </section>
+</main>
+</body>
+</html>
