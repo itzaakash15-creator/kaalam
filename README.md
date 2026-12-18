@@ -23,6 +23,8 @@ Then open **http://localhost:8000**. The terminal also prints a link for phones 
 
 **Assistant (prototype):** press **Assistant** (top right), then **Speak** or type. Examples: "What needs attention?", "How many Ball Bearing 6203 do we have?", "Take out 5 Ball Bearing 6203", "Mark PO-2066 delivered", "Check in Murugan". Common commands work offline. Every change shows **Confirm / Cancel** first and runs with your own role. Other questions go to Claude (`claude-opus-5-5`) only if you run `pip3 install anthropic` and `ant auth login` (or set `ANTHROPIC_API_KEY`). Voice input needs Chrome or Safari on `localhost`.
 
+**Online copy (Vercel):** the same app runs as one serverless function (`api/index.py`, `vercel.json`). There it starts with fresh sample data, refreshes screens every 5 s instead of live push, and changes last only while the server instance stays warm. Use the local run above for the full live demo.
+
 New here? Press **Help** (top right) for a one-page guide: what each page is for, what the colours mean, and the words used.
 
 - `--reset` loads fresh sample data: 14 days of history ending **now**. Run it (or use *Settings > Reset sample data*) just before a demo.

@@ -143,7 +143,11 @@ K.connect = () => {
   const es = new EventSource('/api/stream?token=' + encodeURIComponent(K.state.token));
   K.es = es;
   es.onopen = () => { K.state.conn = 'live'; K.paintConn(); };
-  es.onerror = () => { K.state.conn = navigator.onLine === false ? 'offline' : 'reconnecting'; K.paintConn(); };
+  es.onerror = () => {
+    // Closed for good (server has no live push, e.g. the Vercel copy): refresh on a timer instead.
+    if (es.readyState === EventSource.CLOSED && navigator.onLine !== false) { K.state.conn = 'auto'; K.paintConn(); return; }
+    K.state.conn = navigator.onLine === false ? 'offline' : 'reconnecting'; K.paintConn();
+  };
   es.onmessage = (m) => {
     let ev; try { ev = JSON.parse(m.data); } catch (e) { return; }
     if (ev.type === 'hello') { K.state.conn = 'live'; K.paintConn(); return; }
@@ -155,14 +159,15 @@ K.connect = () => {
     K.refreshSoon();
   };
 };
-setInterval(() => { if (K.state.token && K.state.conn !== 'live' && K.state.data) K.refresh(); }, 15000);
+setInterval(() => { if (K.state.token && K.state.conn !== 'live' && K.state.conn !== 'auto' && K.state.data) K.refresh(); }, 15000);
+setInterval(() => { if (K.state.token && K.state.conn === 'auto' && K.state.data && !document.hidden) K.refresh(); }, 5000);
 
 K.paintConn = () => {
   const el = document.getElementById('conn');
   if (!el) return;
   const c = K.state.conn;
-  const dot = c === 'live' ? '' : (c === 'offline' ? 'bad' : 'warn');
-  const label = c === 'live' ? 'Live' : (c === 'offline' ? 'Offline' : 'Reconnecting');
+  const dot = c === 'live' || c === 'auto' ? '' : (c === 'offline' ? 'bad' : 'warn');
+  const label = c === 'live' ? 'Live' : c === 'auto' ? 'Auto-refresh' : (c === 'offline' ? 'Offline' : 'Reconnecting');
   el.innerHTML = `<span class="dot ${dot}" aria-hidden="true"></span><span><strong>${label}</strong><span class="upd"> · Updated ${K.state.updatedAt ? K.timeS(K.state.updatedAt) : '-'}</span></span>`;
 };
 
@@ -290,7 +295,7 @@ K.shell = (view, body) => {
     <div class="main">
       <header class="topbar">
         <button class="icon-btn menu-btn" data-act="toggleNav" aria-label="Open menu">&#9776;</button>
-        <h1>${esc(view.title ? view.title(p) : '')}</h1>
+        <h1 title="${esc(view.title ? view.title(p) : '')}">${esc(view.title ? view.title(p) : '')}</h1>
         ${d.business.sample_mode ? '<span class="badge-sample" title="All data shown is sample data for the demo">SAMPLE DATA</span>' : ''}
         ${d.business.simulate ? '<span class="chip info" title="Some stock movements are simulated for the demo">Simulated activity on</span>' : ''}
         <span class="conn" id="conn" aria-live="off" title="Live: changes appear by themselves, no need to refresh"></span>
